@@ -1,0 +1,114 @@
+<!DOCTYPE html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Dashboard Liga Fútbol </title>
+    <style>
+      body { font-family: Arial, sans-serif; background-color: #f3f5f9; margin: 0; }
+      header { background: #00529b; color: white; padding: 16px; }
+      header h1 { margin: 0; font-size: 22px; }
+      nav { display: flex; gap: 8px; margin-top: 12px; }
+      nav button { padding: 8px 12px; border: 0; border-radius: 4px; cursor: pointer; }
+      nav button.active { background: #f1c40f; color: #000; }
+      main { padding: 16px; }
+      section { display: none; opacity: 0; transition: opacity 0.3s ease; }
+      section.active { display: block; opacity: 1; }
+      table { width: 100%; border-collapse: collapse; margin-top: 12px; background: white; }
+      th, td { border: 1px solid #d5d9dd; padding: 8px; text-align: left; }
+      th { background: #eef1f6; }
+      input, select { margin: 4px 0; width: 100%; padding: 6px; border: 1px solid #ccc; border-radius: 3px; }
+      .box { background: white; padding: 12px; border: 1px solid #dde2eb; border-radius: 6px; }
+      .flex-row { display: grid; grid-template-columns: repeat(1,minmax(0,1fr)); gap: 12px; }
+      .btn { border: 0; border-radius: 3px; cursor: pointer; padding: 8px 12px; }
+      .btn-primary { background: #00529b; color: white; }
+      .btn-danger { background: #d9534f; color: white; }
+      .btn-warning { background: #f0ad4e; color: white; }
+      .status { margin-top: 12px; }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>Dashboard Liga de Fútbol (Junior)</h1>
+      <nav>
+        <button id="btnEquipos" class="active">Equipos</button>
+        <button id="btnJugadores">Jugadores</button>
+        <button id="btnPartidos">Partidos</button>
+      </nav>
+    </header>
+
+    <main>
+      <section id="equipos" class="active">
+        <div class="box">
+          <h2>Gestión de Equipos</h2>
+          <div class="flex-row">
+            <input id="equipoNombre" placeholder="Nombre" />
+            <input id="equipoCiudad" placeholder="Ciudad" />
+            <input id="equipoDT" placeholder="Director técnico" />
+            <button id="btnCrearEquipo" class="btn btn-primary">Crear equipo</button>
+          </div>
+          <div class="status" id="statusEquipo"></div>
+        </div>
+
+        <table id="tablaEquipos">
+          <thead>
+            <tr><th>ID</th><th>Nombre</th><th>Ciudad</th><th>DT</th><th>Acciones</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="jugadores">
+        <div class="box">
+          <h2>Gestión de Jugadores</h2>
+          <div class="flex-row">
+            <input id="jugadorNombre" placeholder="Nombre" />
+            <input id="jugadorDorsal" placeholder="Dorsal" type="number" />
+            <select id="jugadorPosicion">
+              <option value="">Posición</option>
+              <option value="Portero">Portero</option>
+              <option value="Defensa">Defensa</option>
+              <option value="Centrocampista">Centrocampista</option>
+              <option value="Delantero">Delantero</option>
+            </select>
+            <select id="jugadorEquipo"></select>
+            <button id="btnCrearJugador" class="btn btn-primary">Crear jugador</button>
+          </div>
+          <div class="status" id="statusJugador"></div>
+        </div>
+
+        <table id="tablaJugadores">
+          <thead>
+            <tr><th>ID</th><th>Jugador</th><th>Dorsal</th><th>Posición</th><th>Equipo</th><th>Acciones</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+
+      <section id="partidos">
+        <div class="box">
+          <h2>Gestión de Partidos</h2>
+          <div class="flex-row">
+            <select id="partidoLocal"></select>
+            <select id="partidoVisitante"></select>
+            <input id="partidoFecha" type="date" />
+            <input id="partidoHora" type="time" />
+            <input id="partidoGolesLocal" type="number" placeholder="Goles local" />
+            <input id="partidoGolesVisitante" type="number" placeholder="Goles visitante" />
+            <button id="btnCrearPartido" class="btn btn-primary">Crear partido</button>
+          </div>
+          <div class="status" id="statusPartido"></div>
+        </div>
+
+        <table id="tablaPartidos">
+          <thead>
+            <tr><th>ID</th><th>Local</th><th>Visitante</th><th>Fecha</th><th>Hora</th><th>Marcador</th><th>Acciones</th></tr>
+          </thead>
+          <tbody></tbody>
+        </table>
+      </section>
+    </main>
+
+    <script src="app.js"></script>
+  </body>
+</html>
